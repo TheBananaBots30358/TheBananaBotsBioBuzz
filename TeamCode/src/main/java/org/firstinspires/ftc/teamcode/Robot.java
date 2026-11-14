@@ -30,12 +30,10 @@ public class Robot {
         pollenLauncher.setGatePositions(0.42,0.34);
         pollenLauncher.init(hwMap);
         pollenLauncher.setFlywheelPID(140,0.03,0.09,12.16);
-        pollenLauncher.setGatePositions(0.48,0.45);
 
         nectarLauncher.setGatePositions(0, 0.2);
         nectarLauncher.init(hwMap);
         nectarLauncher.setFlywheelPID(110,0,0,12.18);
-        nectarLauncher.setGatePositions(0, 0.5);
     }
 
     public void stopAll() {
