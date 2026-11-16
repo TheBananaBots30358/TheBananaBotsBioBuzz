@@ -17,7 +17,7 @@ public class FlywheelPIDFTuner extends OpMode {
     double D = 0;
     double F = 12.1;
 
-    double targetVelocity = ConfigConstants.VALUES.POLLEN_VELOCITY;
+    double targetVelocity = -1660;
 
     int selectedPIDF = 0;
     double step = 0.1;
@@ -30,6 +30,8 @@ public class FlywheelPIDFTuner extends OpMode {
     boolean lastB = false;
 
     ElapsedTime timer = new ElapsedTime();
+
+    double time;
 
     @Override
     public void init() {
@@ -95,8 +97,7 @@ public class FlywheelPIDFTuner extends OpMode {
         if (gamepad1.right_bumper && timer.milliseconds() > 300){
             targetVelocity += 20;
             timer.reset();
-        }
-        if (gamepad2.left_bumper && timer.milliseconds() > 300) {
+        } else if (gamepad2.left_bumper && timer.milliseconds() > 300) {
             targetVelocity -= 20;
             timer.reset();
         }
