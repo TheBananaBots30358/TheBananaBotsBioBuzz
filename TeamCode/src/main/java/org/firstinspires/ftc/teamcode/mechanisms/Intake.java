@@ -32,30 +32,30 @@ public class Intake {
         FloInt = hwMap.get(Servo.class, ConfigConstants.NAMES.FLOWER_INTAKE);
 
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        raiseFlower();
     }
 
     /** Spin the rollers to pull pieces in. */
     public void start() {
-        intakeMotor.setPower(ConfigConstants.VALUES.INTAKE_POWER);
+        intakeMotor.setPower(INTAKE_POWER);
     }
 
     /** Spin the rollers backward to spit pieces out. */
     public void reverse() {
-        intakeMotor.setPower(-ConfigConstants.VALUES.INTAKE_POWER);
+        intakeMotor.setPower(-INTAKE_POWER);
     }
 
     public void stop() {
         intakeMotor.setPower(0);
     }
-    /*private static final double FLOWER_UP_POSITION = 0.39;
-    private static final double FLOWER_DOWN_POSITION = 0.13;*/
+
     public void raiseFlower() {
-        FloInt.setPosition(ConfigConstants.VALUES.FLOWER_UP_POSITION);
+        FloInt.setPosition(FLOWER_UP_POSITION);
         flowerIsUp = true;
     }
 
     public void lowerFlower() {
-        FloInt.setPosition(ConfigConstants.VALUES.FLOWER_DOWN_POSITION);
+        FloInt.setPosition(FLOWER_DOWN_POSITION);
         flowerIsUp = false;
     }
 
