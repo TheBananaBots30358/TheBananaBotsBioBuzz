@@ -61,7 +61,6 @@ public class UpSide extends OpMode {
     private static final double SHOOT_DURATION_SEC = 3.5;
     private static final double PATH_DONE_T = 0.96;
     private boolean actionTriggered = false;
-
     @Override
     public void init() {
         robot.init(hardwareMap);
