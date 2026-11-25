@@ -9,6 +9,7 @@ public class BlueBasketAuto extends LinearOpMode {
     @Override
     public void runOpMode() {
         LimelightSystem vision = new LimelightSystem(hardwareMap, LimelightSystem.Alliance.BLUE);
+        //LimelightSystem.HiveVisionData hive = vision.getHiveData();
         vision.start();
 
         // Preview telemetry during Init

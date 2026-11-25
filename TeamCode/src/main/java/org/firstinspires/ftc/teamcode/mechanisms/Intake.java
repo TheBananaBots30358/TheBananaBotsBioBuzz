@@ -48,7 +48,8 @@ public class Intake {
     public void stop() {
         intakeMotor.setPower(0);
     }
-
+    /*private static final double FLOWER_UP_POSITION = 0.39;
+    private static final double FLOWER_DOWN_POSITION = 0.13;*/
     public void raiseFlower() {
         FloInt.setPosition(ConfigConstants.VALUES.FLOWER_UP_POSITION);
         flowerIsUp = true;

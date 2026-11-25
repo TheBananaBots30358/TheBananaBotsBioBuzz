@@ -13,8 +13,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class UpSide extends OpMode {
     public enum PathState {
-        PRELOAD_SPIN_UP,
-        PRELOAD_SHOOT,
+        pregame,
+        shoot,
         DRIVE_TO_FLOWER_1,
         FLOWER_NUDGE_FWD_1,
         FLOWER_NUDGE_BACK_1,
@@ -95,22 +95,22 @@ public class UpSide extends OpMode {
         closeGates();
         stateTimer.reset();
         actionTriggered = false;
-        pathState = PathState.PRELOAD_SPIN_UP;
+        pathState = PathState.pregame;
         robot.intake.toggleFlower();
     }
     @Override
     public void loop() {
         follower.update();
         switch (pathState) {
-            case PRELOAD_SPIN_UP:
+            case pregame:
                 spinUpLaunchers();
                 if (isAtShootingSpeed()) {
                     openGates();
                     stateTimer.reset();
-                    pathState = PathState.PRELOAD_SHOOT;
+                    pathState = PathState.shoot;
                 }
                 break;
-            case PRELOAD_SHOOT:
+            case shoot:
                 spinUpLaunchers();
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
                     closeGates();
