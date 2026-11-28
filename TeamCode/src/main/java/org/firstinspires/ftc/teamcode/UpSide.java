@@ -65,7 +65,7 @@ public class UpSide extends OpMode {
     private final Robot robot = new Robot();
     private Follower follower;
     private final ElapsedTime stateTimer = new ElapsedTime();
-    private static final int POLLEN_TARGET_VELO = -1660;
+    private static final int POLLEN_TARGET_VELO = (int) ConfigConstants.VALUES.POLLEN_VELOCITY;
     private static final double SHOOT_DURATION_SEC = 3.5;
     private boolean actionTriggered = false;
 
@@ -146,7 +146,7 @@ public class UpSide extends OpMode {
                 break;
             case DRIVE_TO_FLOWER_1:
                 if (!actionTriggered && follower.completion() >= 0.25) {
-                    robot.intake.toggleFlower();
+                    robot.intake.lowerFlower();
                     robot.intake.start();
                     actionTriggered = true;
                 }
@@ -213,7 +213,7 @@ public class UpSide extends OpMode {
                 }
                 if (!follower.following()) {
                     robot.intake.stop();
-                    robot.intake.toggleFlower();
+                    robot.intake.raiseFlower();
                     follower.follow(flowerToGoalPath);
                     actionTriggered = false;
                     stateTimer.reset();
@@ -250,7 +250,7 @@ public class UpSide extends OpMode {
                 break;
             case DRIVE_TO_FLOWER_2:
                 if (!actionTriggered && follower.completion() >= 0.50) {
-                    robot.intake.toggleFlower();
+                    robot.intake.lowerFlower();
                     robot.intake.start();
                     actionTriggered = true;
                 }
