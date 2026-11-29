@@ -115,9 +115,6 @@ public class HappyPath extends OpMode {
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
                     closeGates();
                     stopLaunchers();
-                    if (!hiveTipped()) {
-                        flowerToGoalPath = Paths.curve(flowerPushPose, flowerControlPose, startPose);
-                    }
                     follower.follow(startToFlowerPath);
                     actionTriggered = false;
                     stateTimer.reset();
@@ -126,7 +123,7 @@ public class HappyPath extends OpMode {
                 break;
             case DRIVE_TO_FLOWER_1:
                 if (!actionTriggered && follower.completion() >= 0.25) {
-                    robot.intake.lowerFlower();
+                    robot.intake.toggleFlower();
                     robot.intake.start();
                     actionTriggered = true;
                 }
@@ -146,7 +143,7 @@ public class HappyPath extends OpMode {
             case FLOWER_NUDGE_BACK_1:
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
                     robot.intake.stop();
-                    robot.intake.raiseFlower();
+                    robot.intake.toggleFlower();
                     follower.follow(flowerToGoalPath);
                     actionTriggered = false;
                     stateTimer.reset();
@@ -183,7 +180,7 @@ public class HappyPath extends OpMode {
                 break;
             case DRIVE_TO_FLOWER_2:
                 if (!actionTriggered && follower.completion() >= 0.50) {
-                    robot.intake.lowerFlower();
+                    robot.intake.toggleFlower();
                     robot.intake.start();
                     actionTriggered = true;
                 }
@@ -278,9 +275,5 @@ public class HappyPath extends OpMode {
     private void stopLaunchers() {
         robot.pollenLauncher.stop();
         //robot.nectarLauncher.stop();
-    }
-    private boolean hiveTipped() {
-        return true;
-        // TODO add LL logic for hive here
     }
 }
