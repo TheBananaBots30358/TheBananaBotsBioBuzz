@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.ConfigConstants;
  */
 public class Launcher {
     // TODO: Tune these numbers on the real robot.
-    private static final double VELOCITY_TOLERANCE = 60;   // "close enough" to shoot
+    private static final double VELOCITY_TOLERANCE = 21;   // "close enough" to shoot
 
     private final String name;
     private final String motorName;
