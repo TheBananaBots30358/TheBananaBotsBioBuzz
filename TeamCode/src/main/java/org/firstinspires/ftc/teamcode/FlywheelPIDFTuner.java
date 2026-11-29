@@ -5,19 +5,21 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp(name = "Flywheel PIDF Tuner")
 public class FlywheelPIDFTuner extends OpMode {
 
     private DcMotorEx launcher;
+    private Servo gate;
 
-    double P = 80;
+    double P = 90;
     double I = 0;
     double D = 0;
     double F = 12.1;
 
-    double targetVelocity = ConfigConstants.VALUES.POLLEN_VELOCITY;
+    double targetVelocity = ConfigConstants.VALUES.NECTAR_VELOCITY;
 
     int selectedPIDF = 0;
     double step = 0.1;
@@ -36,9 +38,11 @@ public class FlywheelPIDFTuner extends OpMode {
     @Override
     public void init() {
 
-        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.POLLEN_LAUNCHER);
+        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.NECTAR_LAUNCHER);
+        gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.NECTAR_GATE);
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        gate.scaleRange(0, 0.2);
 
         setPIDF();
     }
@@ -98,9 +102,14 @@ public class FlywheelPIDFTuner extends OpMode {
             targetVelocity += 20;
             timer.reset();
         }
-        if (gamepad2.left_bumper && timer.milliseconds() > 300) {
+        if (gamepad1.left_bumper && timer.milliseconds() > 300) {
             targetVelocity -= 20;
             timer.reset();
+        }
+        if (Math.abs(targetVelocity - launcher.getVelocity()) <= 20) {
+            gate.setPosition(0);
+        } else if (gamepad1.left_trigger_pressed){
+            gate.setPosition(1);
         }
 
         lastUp = gamepad1.dpad_up;
