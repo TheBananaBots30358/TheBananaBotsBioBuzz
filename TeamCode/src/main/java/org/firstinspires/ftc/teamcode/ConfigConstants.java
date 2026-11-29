@@ -26,7 +26,7 @@ public final class ConfigConstants {
         public static final double INTAKE_POWER = 0.725;
         public static final double FLOWER_UP_POSITION = 0.43;
         public static final double FLOWER_DOWN_POSITION = 0.17;
-        public static final double NECTAR_VELOCITY = 1900;
+        public static final double NECTAR_VELOCITY = 1700;
         public static final double POLLEN_VELOCITY = -1820;
     }
 }
