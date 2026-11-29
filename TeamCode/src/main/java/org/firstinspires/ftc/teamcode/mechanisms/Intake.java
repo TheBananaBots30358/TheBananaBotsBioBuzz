@@ -19,9 +19,6 @@ public class Intake {
     // TODO: Tune these numbers on the real robot.
 
     ElapsedTime debounce = new ElapsedTime();
-    private static final double INTAKE_POWER = 0.725;
-    private static final double FLOWER_UP_POSITION = 0.39;
-    private static final double FLOWER_DOWN_POSITION = 0.13;
 
     private DcMotor intakeMotor;
     private Servo FloInt;
