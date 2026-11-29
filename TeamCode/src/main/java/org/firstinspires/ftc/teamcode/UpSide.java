@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -11,380 +10,488 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-
 @Autonomous
 public class UpSide extends OpMode {
 
-
-    public enum state {
-        shoot1, stopshoot1,
-        drive_to_flower_1, flower_nudge_fwd_1, flower_nudge_back_1,
-        drive_to_goal_1,
-        cycle_1_spin_up, cycle_1_shoot,
-        drive_to_flower_2, flower_nudge_fwd_2, flower_nudge_back_2,
-        drive_to_goal_2,
-        cycle_2_spin_up, cycle_2_shoot,
-        return_to_shooting_spot, retry_spin_up, retry_shoot,
-        park, done
+    public enum PathState {
+        PRELOAD_SPIN_UP,
+        PRELOAD_SHOOT,
+        DRIVE_TO_FLOWER_1,
+        FLOWER_NUDGE_FWD_1,
+        FLOWER_NUDGE_BACK_1,
+        DRIVE_TO_GOAL_1,
+        CYCLE_1_SPIN_UP,
+        CYCLE_1_SHOOT,
+        DRIVE_TO_FLOWER_2,
+        FLOWER_NUDGE_FWD_2,
+        FLOWER_NUDGE_BACK_2,
+        DRIVE_TO_GOAL_2,
+        CYCLE_2_SPIN_UP,
+        CYCLE_2_SHOOT,
+        DRIVEBACKTOGOAL,
+        SHOOTERROR,
+        PARKERROR,
+        PARK,
+        DONE
     }
 
+    private PathState pathState = PathState.DONE;
 
-    private state current_state = state.done;
-    private final PoseFactory pose_factory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
+    private final Pose startPose = poseFactory.of(52, 9.3364, 270);
+    private final Pose flowerControlPose = poseFactory.of(20, 46.75, 180);
+    private final Pose flowerIntakePose = poseFactory.of(17.5, 46.75, 180);
+    private final Pose flowerPushPose = poseFactory.of(12.5, 43.75, 180);
+    private final Pose goalControl1 = poseFactory.of(19.9383, 90.0549, 0);
+    private final Pose goalControl2 = poseFactory.of(56.4254, 118.7839, 0);
+    private final Pose goalScorePose = poseFactory.of(61, 130, 90);
+    private final Pose flowerIntakePose2 = poseFactory.of(48.0691, 118.3273, 90);
+    private final Pose flowerNudgePose2 = poseFactory.of(45.0691, 123, 90);
+    private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
+    private final Pose parkPose = poseFactory.of(12, 116.872, 0);
+    private final Pose parkControlPose = poseFactory.of(49.2363, 111.4036, 0);
+    private final Pose goal1controlback = poseFactory.of(91.62, 103.31, 0);
+    private final Pose parkenderror = poseFactory.of(12.16, 122.17, 0);
+    private final Pose parkcontrolerror = poseFactory.of(15.4, 32.71, 0);
 
-    private final Pose start_pose = pose_factory.of(52, 9.3364, 270);
-    private final Pose flower_control_pose = pose_factory.of(20, 46.75, 180);
-    private final Pose flower_intake_pose = pose_factory.of(17.5, 46.75, 180);
-    private final Pose flower_push_pose = pose_factory.of(12.5, 43.75, 180);
-    private final Pose goal_control_1 = pose_factory.of(19.9383, 90.0549, 0);
-    private final Pose goal_control_2 = pose_factory.of(56.4254, 118.7839, 0);
-    private final Pose goal_score_pose = pose_factory.of(61, 130, 90);
-    private final Pose flower_intake_pose_2 = pose_factory.of(48.0691, 118.3273, 90);
-    private final Pose flower_nudge_pose_2 = pose_factory.of(45.0691, 123, 90);
-    private final Pose flower_control_pose_2 = pose_factory.of(43.9561, 98.1724, 0);
-    private final Pose park_pose = pose_factory.of(12, 116.872, 0);
-    private final Pose park_control_pose = pose_factory.of(49.2363, 111.4036, 0);
-    private final Pose return_control_pose = pose_factory.of(91.6201, 103.3095, 0);
-
-
-    private Path start_to_flower_path;
-    private Path flower_nudge_fwd_path;
-    private Path flower_nudge_back_path;
-    private Path flower_to_goal_path;
-    private Path goal_to_flower_path_2;
-    private Path flower_push_path_2;
-    private Path flower_back_path_2;
-    private Path flower_to_goal_path_2;
-    private Path park_path;
-    private Path return_to_shooting_path;
-
+    private Path startToFlowerPath;
+    private Path flowerNudgeFwdPath;
+    private Path flowerNudgeBackPath;
+    private Path flowerToGoalPath;
+    private Path goalToFlowerPath2;
+    private Path flowerPushPath2;
+    private Path flowerBackPath2;
+    private Path flowerToGoalPath2;
+    private Path GoalToGoalPath1;
+    private Path parkPath;
+    private Path parkerror;
 
     private final Robot robot = new Robot();
     private Follower follower;
-    private final ElapsedTime state_timer = new ElapsedTime();
 
+    private final ElapsedTime stateTimer = new ElapsedTime();
 
-    private static final int pollen_target_velo =
+    private static final int POLLEN_TARGET_VELO =
             (int) ConfigConstants.VALUES.POLLEN_VELOCITY;
-    private static final double shoot_duration_sec = 3.5;
 
+    private static final double SHOOT_DURATION_SEC = 3.5;
+    private static final double PATH_DONE_T = 0.96;
 
-    private boolean action_triggered = false;
-
+    private boolean actionTriggered = false;
 
     @Override
     public void init() {
+
         robot.init(hardwareMap);
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(start_pose);
+        follower.setPose(startPose);
 
+        startToFlowerPath = Paths.curve(startPose, flowerControlPose, flowerIntakePose)
+                .linear(startPose, flowerIntakePose);
 
-        start_to_flower_path = Paths.curve(start_pose, flower_control_pose, flower_intake_pose)
-                .linear(start_pose, flower_intake_pose);
+        flowerNudgeFwdPath = Paths.line(flowerIntakePose, flowerPushPose)
+                .linear(flowerIntakePose, flowerPushPose);
 
+        flowerNudgeBackPath = Paths.line(flowerPushPose, flowerIntakePose)
+                .linear(flowerPushPose, flowerIntakePose);
 
-        flower_nudge_fwd_path = Paths.line(flower_intake_pose, flower_push_pose)
-                .linear(flower_intake_pose, flower_push_pose);
+        flowerToGoalPath = Paths.curve(
+                flowerIntakePose,
+                goalControl1,
+                goalControl2,
+                goalScorePose
+        ).linear(flowerIntakePose, goalScorePose);
 
+        goalToFlowerPath2 = Paths.line(goalScorePose, flowerIntakePose2)
+                .linear(goalScorePose, flowerIntakePose2);
 
-        flower_nudge_back_path = Paths.line(flower_push_pose, flower_intake_pose)
-                .linear(flower_push_pose, flower_intake_pose);
+        flowerPushPath2 = Paths.line(flowerIntakePose2, flowerNudgePose2)
+                .linear(flowerIntakePose2, flowerNudgePose2);
 
+        flowerBackPath2 = Paths.line(flowerNudgePose2, flowerIntakePose2)
+                .linear(flowerNudgePose2, flowerIntakePose2);
 
-        flower_to_goal_path = Paths.curve(flower_intake_pose, goal_control_1, goal_control_2, goal_score_pose)
-                .linear(flower_intake_pose, goal_score_pose);
+        flowerToGoalPath2 = Paths.curve(
+                flowerIntakePose2,
+                flowerControlPose2,
+                goalScorePose
+        ).linear(flowerIntakePose2, goalScorePose);
 
+        parkPath = Paths.curve(goalScorePose, parkControlPose, parkPose)
+                .linear(goalScorePose, parkPose);
 
-        goal_to_flower_path_2 = Paths.line(goal_score_pose, flower_intake_pose_2)
-                .linear(goal_score_pose, flower_intake_pose_2);
+        GoalToGoalPath1 = Paths.curve(goalScorePose, goal1controlback, startPose)
+                .linear(goalScorePose, startPose);
 
-
-        flower_push_path_2 = Paths.line(flower_intake_pose_2, flower_nudge_pose_2)
-                .linear(flower_intake_pose_2, flower_nudge_pose_2);
-
-
-        flower_back_path_2 = Paths.line(flower_nudge_pose_2, flower_intake_pose_2)
-                .linear(flower_nudge_pose_2, flower_intake_pose_2);
-
-
-        flower_to_goal_path_2 = Paths.curve(flower_intake_pose_2, flower_control_pose_2, goal_score_pose)
-                .linear(flower_intake_pose_2, goal_score_pose);
-
-
-        park_path = Paths.curve(goal_score_pose, park_control_pose, park_pose)
-                .linear(goal_score_pose, park_pose);
-
-
-        return_to_shooting_path = Paths.curve(goal_score_pose, return_control_pose, start_pose)
-                .linear(goal_score_pose, start_pose);
+        parkerror = Paths.curve(startPose, parkcontrolerror, parkenderror)
+                .linear(startPose, parkenderror);
     }
-
 
     @Override
     public void start() {
+
         if (follower == null) {
-            current_state = state.done;
+            pathState = PathState.DONE;
             return;
         }
 
+        closeGates();
 
-        close_gates();
-        state_timer.reset();
-        action_triggered = false;
-        current_state = state.shoot1;
+        stateTimer.reset();
+        actionTriggered = false;
+
+        pathState = PathState.PRELOAD_SPIN_UP;
+
         robot.intake.toggleFlower();
     }
 
-
     @Override
     public void loop() {
+
         follower.update();
 
+        switch (pathState) {
 
-        switch (current_state) {
-            case shoot1:
-                spin_up_launchers();
-                if (is_at_shooting_speed()) {
-                    open_gates();
-                    state_timer.reset();
-                    current_state = state.stopshoot1;
+            case PRELOAD_SPIN_UP:
+
+                spinUpLaunchers();
+
+                if (isAtShootingSpeed()) {
+                    openGates();
+                    stateTimer.reset();
+                    pathState = PathState.PRELOAD_SHOOT;
                 }
+
                 break;
 
+            case PRELOAD_SHOOT:
 
-            case stopshoot1:
-                spin_up_launchers();
-                if (state_timer.seconds() >= shoot_duration_sec) {
-                    close_gates();
-                    follower.follow(start_to_flower_path);
-                    action_triggered = false;
-                    state_timer.reset();
-                    current_state = state.drive_to_flower_1;
+                spinUpLaunchers();
+
+                if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
+
+                    closeGates();
+                    stopLaunchers();
+
+                    follower.follow(startToFlowerPath);
+
+                    actionTriggered = false;
+                    stateTimer.reset();
+
+                    pathState = PathState.DRIVE_TO_FLOWER_1;
                 }
+
                 break;
 
+            case DRIVE_TO_FLOWER_1:
 
-            case drive_to_flower_1:
-                if (!action_triggered && follower.completion() >= 0.25) {
+                if (!actionTriggered && follower.completion() >= 0.25) {
+
                     robot.intake.lowerFlower();
                     robot.intake.start();
-                    action_triggered = true;
+
+                    actionTriggered = true;
                 }
-                if (!follower.following()) {
-                    follower.follow(flower_nudge_fwd_path);
-                    state_timer.reset();
-                    current_state = state.flower_nudge_fwd_1;
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    follower.follow(flowerNudgeFwdPath);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.FLOWER_NUDGE_FWD_1;
                 }
+
                 break;
 
+            case FLOWER_NUDGE_FWD_1:
 
-            case flower_nudge_fwd_1:
-                if (!follower.following() && state_timer.milliseconds() > 2000) {
-                    follower.follow(flower_nudge_back_path);
-                    state_timer.reset();
-                    current_state = state.flower_nudge_back_1;
+                if ((!follower.following() || follower.completion() >= PATH_DONE_T)
+                        && stateTimer.milliseconds() > 2000) {
+
+                    follower.follow(flowerNudgeBackPath);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.FLOWER_NUDGE_BACK_1;
                 }
+
                 break;
 
+            case FLOWER_NUDGE_BACK_1:
 
-            case flower_nudge_back_1:
-                if (!follower.following()) {
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
                     robot.intake.stop();
                     robot.intake.raiseFlower();
-                    follower.follow(flower_to_goal_path);
-                    action_triggered = false;
-                    state_timer.reset();
-                    current_state = state.drive_to_goal_1;
+
+                    follower.follow(flowerToGoalPath);
+
+                    actionTriggered = false;
+                    stateTimer.reset();
+
+                    pathState = PathState.DRIVE_TO_GOAL_1;
                 }
+
                 break;
 
+            case DRIVE_TO_GOAL_1:
 
-            case drive_to_goal_1:
+                if (follower.completion() >= 0.40) {
+                    spinUpLaunchers();
+                }
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    stateTimer.reset();
+
+                    if (hiveTipped()) {
+                        pathState = PathState.CYCLE_1_SPIN_UP;
+                    } else {
+                        pathState = PathState.DRIVEBACKTOGOAL;
+                    }
+                }
+
+                break;
+
+            case DRIVEBACKTOGOAL:
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    follower.follow(GoalToGoalPath1);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.SHOOTERROR;
+                }
+
+                break;
+
+            case SHOOTERROR:
+
+                spinUpLaunchers();
+
+                if ((!follower.following() || follower.completion() >= PATH_DONE_T)
+                        && isAtShootingSpeed()) {
+
+                    openGates();
+
+                    stateTimer.reset();
+
+                    pathState = PathState.PARKERROR;
+                }
+
+                break;
+
+            case PARKERROR:
+
+                spinUpLaunchers();
+
+                if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
+
+                    closeGates();
+                    stopLaunchers();
+
+                    follower.follow(parkerror);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.PARK;
+                }
+
+                break;
+
+            case CYCLE_1_SPIN_UP:
+
+                spinUpLaunchers();
+
+                if (isAtShootingSpeed()) {
+
+                    openGates();
+
+                    stateTimer.reset();
+
+                    pathState = PathState.CYCLE_1_SHOOT;
+                }
+
+                break;
+
+            case CYCLE_1_SHOOT:
+
+                spinUpLaunchers();
+
+                if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
+
+                    closeGates();
+                    stopLaunchers();
+
+                    follower.follow(goalToFlowerPath2);
+
+                    actionTriggered = false;
+                    stateTimer.reset();
+
+                    pathState = PathState.DRIVE_TO_FLOWER_2;
+                }
+
+                break;
+
+            case DRIVE_TO_FLOWER_2:
+
+                if (!actionTriggered && follower.completion() >= 0.50) {
+
+                    robot.intake.lowerFlower();
+                    robot.intake.start();
+
+                    actionTriggered = true;
+                }
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    follower.follow(flowerPushPath2);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.FLOWER_NUDGE_FWD_2;
+                }
+
+                break;
+
+            case FLOWER_NUDGE_FWD_2:
+
+                if ((!follower.following() || follower.completion() >= PATH_DONE_T)
+                        && stateTimer.milliseconds() >= 3000) {
+
+                    follower.follow(flowerBackPath2);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.FLOWER_NUDGE_BACK_2;
+                }
+
+                break;
+
+            case FLOWER_NUDGE_BACK_2:
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    robot.intake.stop();
+                    robot.intake.toggleFlower();
+
+                    follower.follow(flowerToGoalPath2);
+
+                    actionTriggered = false;
+                    stateTimer.reset();
+
+                    pathState = PathState.DRIVE_TO_GOAL_2;
+                }
+
+                break;
+
+            case DRIVE_TO_GOAL_2:
+
                 if (follower.completion() >= 0.25) {
                     robot.intake.raiseFlower();
                 }
+
                 if (follower.completion() >= 0.40) {
-                    spin_up_launchers();
+                    spinUpLaunchers();
                 }
-                if (!follower.following()) {
-                    state_timer.reset();
-                    if (!hiveTipped()) {
-                        follower.follow(return_to_shooting_path);
-                        current_state = state.return_to_shooting_spot;
-                    } else {
-                        current_state = state.cycle_2_spin_up;
-                    }
+
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+
+                    stateTimer.reset();
+
+                    pathState = PathState.CYCLE_2_SPIN_UP;
                 }
+
                 break;
 
+            case CYCLE_2_SPIN_UP:
 
-            case return_to_shooting_spot:
-                if (!follower.following()) {
-                    state_timer.reset();
-                    current_state = state.retry_spin_up;
+                spinUpLaunchers();
+
+                if (isAtShootingSpeed() || stateTimer.seconds() > 2.0) {
+
+                    openGates();
+
+                    stateTimer.reset();
+
+                    pathState = PathState.CYCLE_2_SHOOT;
                 }
+
                 break;
 
+            case CYCLE_2_SHOOT:
 
-            case retry_spin_up:
-                spin_up_launchers();
-                if (is_at_shooting_speed() || state_timer.seconds() > 2.0) {
-                    open_gates();
-                    state_timer.reset();
-                    current_state = state.retry_shoot;
+                spinUpLaunchers();
+
+                if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
+
+                    closeGates();
+                    stopLaunchers();
+
+                    follower.follow(parkPath);
+
+                    stateTimer.reset();
+
+                    pathState = PathState.PARK;
                 }
+
                 break;
 
+            case PARK:
 
-            case retry_shoot:
-                spin_up_launchers();
-                if (state_timer.seconds() >= shoot_duration_sec) {
-                    close_gates();
-                    current_state = state.done;
+                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                    pathState = PathState.DONE;
                 }
+
                 break;
 
+            case DONE:
 
-            case drive_to_flower_2:
-                if (!action_triggered && follower.completion() >= 0.50) {
-                    robot.intake.lowerFlower();
-                    robot.intake.start();
-                    action_triggered = true;
-                }
-                if (!follower.following()) {
-                    follower.follow(flower_push_path_2);
-                    state_timer.reset();
-                    current_state = state.flower_nudge_fwd_2;
-                }
-                break;
-
-
-            case flower_nudge_fwd_2:
-                if (!follower.following() && state_timer.milliseconds() >= 3000) {
-                    follower.follow(flower_back_path_2);
-                    state_timer.reset();
-                    current_state = state.flower_nudge_back_2;
-                }
-                break;
-
-
-            case flower_nudge_back_2:
-                if (!follower.following()) {
-                    robot.intake.stop();
-                    robot.intake.toggleFlower();
-                    follower.follow(flower_to_goal_path_2);
-                    action_triggered = false;
-                    state_timer.reset();
-                    current_state = state.drive_to_goal_2;
-                }
-                break;
-
-
-            case drive_to_goal_2:
-                if (follower.completion() >= 0.40) {
-                    spin_up_launchers();
-                }
-                if (!follower.following()) {
-                    state_timer.reset();
-                    current_state = state.cycle_1_spin_up;
-                }
-                break;
-
-
-            case cycle_1_spin_up:
-                spin_up_launchers();
-                if (is_at_shooting_speed()) {
-                    open_gates();
-                    state_timer.reset();
-                    current_state = state.cycle_1_shoot;
-                }
-                break;
-
-
-            case cycle_1_shoot:
-                spin_up_launchers();
-                if (state_timer.seconds() >= shoot_duration_sec) {
-                    close_gates();
-                    follower.follow(goal_to_flower_path_2);
-                    action_triggered = false;
-                    state_timer.reset();
-                    current_state = state.drive_to_flower_2;
-                }
-                break;
-
-
-            case cycle_2_spin_up:
-                spin_up_launchers();
-                if (is_at_shooting_speed() || state_timer.seconds() > 2.0) {
-                    open_gates();
-                    state_timer.reset();
-                    current_state = state.cycle_2_shoot;
-                }
-                break;
-
-
-            case cycle_2_shoot:
-                spin_up_launchers();
-                if (state_timer.seconds() >= shoot_duration_sec) {
-                    close_gates();
-                    follower.follow(park_path);
-                    state_timer.reset();
-                    current_state = state.park;
-                }
-                break;
-
-
-            case park:
-                if (!follower.following()) {
-                    current_state = state.done;
-                }
-                break;
-
-
-            case done:
                 robot.stopAll();
+
                 break;
         }
 
+        telemetry.addData("state", pathState);
+        telemetry.addData("state time", "%.2f", stateTimer.seconds());
+        telemetry.addData("pose", follower.pose());
 
-        telemetry.addData("State", current_state);
-        telemetry.addData("State Time", "%.2f", state_timer.seconds());
-        telemetry.addData("Pose", follower.pose());
-        telemetry.addData("Hive Tipped", hiveTipped());
-        telemetry.addData("Path Completion", "%.2f", follower.completion());
         robot.addTelemetry(telemetry);
     }
 
-
     @Override
     public void stop() {
+
         if (follower != null) {
             follower.stop();
         }
+
         robot.stopAll();
     }
 
-
-    private boolean is_at_shooting_speed() {
+    private boolean isAtShootingSpeed() {
         return robot.pollenLauncher.isReady();
     }
 
-
-    private void spin_up_launchers() {
-        robot.pollenLauncher.setVelocity(pollen_target_velo);
+    private void spinUpLaunchers() {
+        robot.pollenLauncher.setVelocity(POLLEN_TARGET_VELO);
     }
 
-
-    private void open_gates() {
+    private void openGates() {
         robot.pollenLauncher.openGate();
     }
 
-
-    private void close_gates() {
+    private void closeGates() {
         robot.pollenLauncher.closeGate();
     }
 
+    private void stopLaunchers() {
+        robot.pollenLauncher.stop();
+    }
 
     private boolean hiveTipped() {
         return true;
