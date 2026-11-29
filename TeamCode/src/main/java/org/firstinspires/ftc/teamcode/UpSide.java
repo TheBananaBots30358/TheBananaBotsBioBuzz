@@ -67,7 +67,6 @@ public class UpSide extends OpMode {
     private final ElapsedTime stateTimer = new ElapsedTime();
     private static final int POLLEN_TARGET_VELO = -1660;
     private static final double SHOOT_DURATION_SEC = 3.5;
-    private static final double PATH_DONE_T = 0.96;
     private boolean actionTriggered = false;
 
     @Override
@@ -80,7 +79,7 @@ public class UpSide extends OpMode {
         startToFlowerPath = Paths.curve(startPose, flowerControlPose, flowerIntakePose)
                 .linear(startPose, flowerIntakePose);
 
-        // Path from Flower Intake back to Start
+        // Path from Flower Intake back to Start (using line or safe curve to prevent heading errors)
         flowerToStartPath = Paths.curve(flowerIntakePose, flowerControlPose, startPose)
                 .linear(flowerIntakePose, startPose);
 
@@ -151,21 +150,22 @@ public class UpSide extends OpMode {
                     robot.intake.start();
                     actionTriggered = true;
                 }
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                // Rely primarily on !follower.following() so it doesn't get stuck waiting for 0.96 completion
+                if (!follower.following()) {
                     follower.follow(flowerNudgeFwdPath);
                     stateTimer.reset();
                     pathState = PathState.FLOWER_NUDGE_FWD_1;
                 }
                 break;
             case FLOWER_NUDGE_FWD_1:
-                if ((!follower.following() || follower.completion() >= PATH_DONE_T) && stateTimer.milliseconds() > 2000) {
+                if (!follower.following() && stateTimer.milliseconds() > 2000) {
                     follower.follow(flowerNudgeBackPath);
                     stateTimer.reset();
                     pathState = PathState.FLOWER_NUDGE_BACK_1;
                 }
                 break;
             case FLOWER_NUDGE_BACK_1:
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     robot.intake.stop();
                     robot.intake.toggleFlower();
                     actionTriggered = false;
@@ -181,7 +181,7 @@ public class UpSide extends OpMode {
                 }
                 break;
             case DRIVE_TO_START_1:
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     stateTimer.reset();
                     pathState = PathState.BACK_SPIN_UP_1;
                 }
@@ -211,7 +211,7 @@ public class UpSide extends OpMode {
                     robot.intake.start();
                     actionTriggered = true;
                 }
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     robot.intake.stop();
                     robot.intake.toggleFlower();
                     follower.follow(flowerToGoalPath);
@@ -224,7 +224,7 @@ public class UpSide extends OpMode {
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
                 }
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     stateTimer.reset();
                     pathState = PathState.CYCLE_1_SPIN_UP;
                 }
@@ -254,21 +254,21 @@ public class UpSide extends OpMode {
                     robot.intake.start();
                     actionTriggered = true;
                 }
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     follower.follow(flowerPushPath2);
                     stateTimer.reset();
                     pathState = PathState.FLOWER_NUDGE_FWD_2;
                 }
                 break;
             case FLOWER_NUDGE_FWD_2:
-                if ((!follower.following() || follower.completion() >= PATH_DONE_T) && stateTimer.milliseconds() >= 3000) {
+                if (!follower.following() && stateTimer.milliseconds() >= 3000) {
                     follower.follow(flowerBackPath2);
                     stateTimer.reset();
                     pathState = PathState.FLOWER_NUDGE_BACK_2;
                 }
                 break;
             case FLOWER_NUDGE_BACK_2:
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     robot.intake.stop();
                     robot.intake.toggleFlower();
                     follower.follow(flowerToGoalPath2);
@@ -284,7 +284,7 @@ public class UpSide extends OpMode {
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
                 }
-                if (!follower.following() || follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     stateTimer.reset();
                     pathState = PathState.CYCLE_2_SPIN_UP;
                 }
@@ -306,7 +306,7 @@ public class UpSide extends OpMode {
                 }
                 break;
             case PARK:
-                if (follower.completion() >= PATH_DONE_T) {
+                if (!follower.following()) {
                     pathState = PathState.DONE;
                 }
                 break;
