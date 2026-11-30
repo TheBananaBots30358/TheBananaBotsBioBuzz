@@ -6,6 +6,8 @@ import org.firstinspires.ftc.teamcode.ConfigConstants;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 
@@ -18,8 +20,10 @@ public class TeleOpMain extends OpMode {
     // Driving modes
     private boolean fieldCentricEnabled = false;
     private boolean rightBumperWasDown = false;
+    private boolean reverseToggle = false;
     // Flower toggle
     private boolean flowerButtonWasDown = false;
+    private ElapsedTime debounce = new ElapsedTime();
 
     @Override
     public void init() {
@@ -49,6 +53,10 @@ public class TeleOpMain extends OpMode {
         if (gamepad1.right_bumper && !rightBumperWasDown) {
             fieldCentricEnabled = !fieldCentricEnabled;
         }
+        if (gamepad1.left_bumper && debounce.milliseconds() < 200) {
+            debounce.reset();
+            reverseToggle = !reverseToggle;
+        }
         rightBumperWasDown = gamepad1.right_bumper;
         // Reset heading
         if (gamepad1.options) {
@@ -71,6 +79,11 @@ public class TeleOpMain extends OpMode {
         double rawForward = -gamepad1.left_stick_y;
         double rawRight = gamepad1.left_stick_x;
         double rawRotate = gamepad1.right_stick_x;
+        if (reverseToggle) {
+            rawForward = gamepad1.left_stick_y;
+            rawRight = -gamepad1.left_stick_x;
+            rawRotate = gamepad1.right_stick_x;
+        }
         // Joystick smoothing
         double forward =
                 0.6666666666666666 * Math.pow(rawForward, 3)
@@ -128,14 +141,15 @@ public class TeleOpMain extends OpMode {
             robot.intake.stop();
         }
         // Flower toggle
-        if (gamepad2.y && !flowerButtonWasDown) {
+        if (gamepad2.y && debounce.milliseconds() > 200) {
+            debounce.reset();
             robot.intake.toggleFlower();
         }
         flowerButtonWasDown = gamepad2.y;
         // Flower tuning
         robot.intake.tuneFloInt(
-                gamepad2.dpad_up,
-                gamepad2.dpad_down,
+                gamepad1.dpad_up,
+                gamepad1.dpad_down,
                 telemetry
         );
     }
