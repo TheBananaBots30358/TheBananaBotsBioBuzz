@@ -173,7 +173,6 @@ public class UpSide extends OpMode {
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
 
                     closeGates();
-                    stopLaunchers();
 
                     follower.follow(startToFlowerPath);
 
@@ -292,7 +291,6 @@ public class UpSide extends OpMode {
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
 
                     closeGates();
-                    stopLaunchers();
 
                     follower.follow(parkerror);
 
@@ -325,7 +323,6 @@ public class UpSide extends OpMode {
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
 
                     closeGates();
-                    stopLaunchers();
 
                     follower.follow(goalToFlowerPath2);
 
@@ -430,7 +427,6 @@ public class UpSide extends OpMode {
                 if (stateTimer.seconds() >= SHOOT_DURATION_SEC) {
 
                     closeGates();
-                    stopLaunchers();
 
                     follower.follow(parkPath);
 
@@ -489,9 +485,6 @@ public class UpSide extends OpMode {
         robot.pollenLauncher.closeGate();
     }
 
-    private void stopLaunchers() {
-        robot.pollenLauncher.stop();
-    }
 
     private boolean hiveTipped() {
         return true;

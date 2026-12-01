@@ -130,7 +130,6 @@ public class TeleOpMain extends OpMode {
         robot.addTelemetry(telemetry);
         telemetry.update();
     }
-
     private void intakeControls() {
         // Intake
         if (gamepad2.right_trigger > 0.5) {
