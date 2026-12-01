@@ -9,9 +9,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-
+import org.firstinspires.ftc.teamcode.limelight.LimelightSystem;
 @Autonomous
-public class UpSide extends OpMode {
+public class UpSideFALSE extends OpMode {
 
     public enum PathState {
         PRELOAD_SPIN_UP,
@@ -41,8 +41,8 @@ public class UpSide extends OpMode {
 
     private final Pose startPose = poseFactory.of(52, 9.3364, 270);
     private final Pose flowerControlPose = poseFactory.of(20, 46.75, 180);
-    private final Pose flowerIntakePose = poseFactory.of(17.5, 46.75, 180);
-    private final Pose flowerPushPose = poseFactory.of(12.5, 43.75, 180);
+    private final Pose flowerIntakePose = poseFactory.of(14, 46.75, 180);
+    private final Pose flowerPushPose = poseFactory.of(12, 43.75, 180);
     private final Pose goalControl1 = poseFactory.of(19.9383, 90.0549, 0);
     private final Pose goalControl2 = poseFactory.of(56.4254, 118.7839, 0);
     private final Pose goalScorePose = poseFactory.of(61, 130, 90);
@@ -51,10 +51,9 @@ public class UpSide extends OpMode {
     private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
     private final Pose parkPose = poseFactory.of(12, 116.872, 0);
     private final Pose parkControlPose = poseFactory.of(49.2363, 111.4036, 0);
-    private final Pose goal1controlback = poseFactory.of(91.62, 103.31, 0);
-    private final Pose parkenderror = poseFactory.of(12.16, 122.17, 0);
+    private final Pose goal1controlback = poseFactory.of(61, 130, 0);
+    private final Pose parkenderror = poseFactory.of(12.16, 110.17, 0);
     private final Pose parkcontrolerror = poseFactory.of(15.4, 32.71, 0);
-
     private Path startToFlowerPath;
     private Path flowerNudgeFwdPath;
     private Path flowerNudgeBackPath;
@@ -224,8 +223,9 @@ public class UpSide extends OpMode {
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
 
                     robot.intake.stop();
-                    robot.intake.raiseFlower();
-
+                    if (follower.completion() >= 0.15){
+                        robot.intake.raiseFlower();
+                    }
                     follower.follow(flowerToGoalPath);
 
                     actionTriggered = false;
@@ -487,6 +487,6 @@ public class UpSide extends OpMode {
 
 
     private boolean hiveTipped() {
-        return true;
+        return false;
     }
 }
