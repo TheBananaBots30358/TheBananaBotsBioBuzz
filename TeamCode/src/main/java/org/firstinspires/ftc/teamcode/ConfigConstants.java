@@ -11,7 +11,6 @@ public final class ConfigConstants {
         public static final String INTAKE_MOTOR = "intake";
         public static final String POLLEN_LAUNCHER = "pollenLauncher";
         public static final String NECTAR_LAUNCHER = "nectarLauncher";
-
         // Servos
         public static final String POLLEN_GATE = "pollenGate";
         public static final String NECTAR_GATE = "nectarGate";
@@ -23,7 +22,7 @@ public final class ConfigConstants {
     }
 
     public static class VALUES {
-        public static final double INTAKE_POWER = 0.725;
+        public static final double INTAKE_POWER = 0.85;
         public static final double FLOWER_UP_POSITION = 0.43;
         public static final double FLOWER_DOWN_POSITION = 0.17;
         public static final double NECTAR_VELOCITY = 1700;

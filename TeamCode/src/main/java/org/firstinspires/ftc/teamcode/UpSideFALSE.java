@@ -51,7 +51,7 @@ public class UpSideFALSE extends OpMode {
     private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
     private final Pose parkPose = poseFactory.of(12, 116.872, 0);
     private final Pose parkControlPose = poseFactory.of(49.2363, 111.4036, 0);
-    private final Pose goal1controlback = poseFactory.of(61, 130, 0);
+    private final Pose goal1controlback = poseFactory.of(0, 130, 0);
     private final Pose parkenderror = poseFactory.of(12.16, 110.17, 0);
     private final Pose parkcontrolerror = poseFactory.of(15.4, 32.71, 0);
     private Path startToFlowerPath;

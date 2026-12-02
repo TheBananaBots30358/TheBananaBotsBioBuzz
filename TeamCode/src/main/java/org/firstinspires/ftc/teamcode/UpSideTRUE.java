@@ -67,6 +67,7 @@ public class UpSideTRUE extends OpMode {
     private Path parkerror;
 
     private final Robot robot = new Robot();
+    private LimelightSystem limelight = new LimelightSystem(hardwareMap, LimelightSystem.Alliance.RED);
     private Follower follower;
 
     private final ElapsedTime stateTimer = new ElapsedTime();
@@ -126,6 +127,8 @@ public class UpSideTRUE extends OpMode {
 
         parkerror = Paths.curve(startPose, parkcontrolerror, parkenderror)
                 .linear(startPose, parkenderror);
+        limelight.setAlliance(LimelightSystem.Alliance.RED);
+        limelight.start();
     }
 
     @Override
@@ -226,7 +229,7 @@ public class UpSideTRUE extends OpMode {
 
 
                     follower.follow(flowerToGoalPath);
-                    if (follower.completion() >= 0.15){
+                    if (follower.completion() >= 0.25){
                         robot.intake.raiseFlower();
                     }
                     actionTriggered = false;
@@ -273,7 +276,7 @@ public class UpSideTRUE extends OpMode {
 
                 spinUpLaunchers();
 
-                if ((!follower.following() || follower.completion() == 100) && isAtShootingSpeed()) {
+                if ((!follower.following() || follower.completion() >= 96) && isAtShootingSpeed()) {
 
                     openGates();
 
@@ -487,6 +490,7 @@ public class UpSideTRUE extends OpMode {
 
 
     private boolean hiveTipped() {
-        return true;
+        limelight.getHiveData();
+        return limelight.getHiveData().isUpright;
     }
 }

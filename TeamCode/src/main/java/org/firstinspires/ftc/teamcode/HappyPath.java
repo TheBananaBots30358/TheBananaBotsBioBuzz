@@ -37,8 +37,8 @@ public class HappyPath extends OpMode {
     private final Pose flowerIntakePose = poseFactory.of(17.5, 46.75, 180);
     private final Pose flowerPushPose = poseFactory.of(12.5, 43.75, 180);
     private final Pose goalControl1 = poseFactory.of(19.9383, 90.0549, 0);
-    private final Pose goalControl2 = poseFactory.of(56.4254, 118.7839, 0);
-    private final Pose goalScorePose = poseFactory.of(61, 130, 90);
+    private final Pose goalControl2 = poseFactory.of(56.4254, 121.7839, 0);
+    private final Pose goalScorePose = poseFactory.of(59.5, 130, 90);
     private final Pose flowerIntakePose2 = poseFactory.of(48.0691, 118.3273, 90);
     private final Pose flowerNudgePose2 = poseFactory.of(45.0691, 123, 90);
     private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
@@ -58,7 +58,7 @@ public class HappyPath extends OpMode {
     private Follower follower;
     private final ElapsedTime stateTimer = new ElapsedTime();
     private static final int POLLEN_TARGET_VELO = (int) ConfigConstants.VALUES.POLLEN_VELOCITY;
-    private static final double SHOOT_DURATION_SEC = 3.5;
+    private static final double SHOOT_DURATION_SEC = 2.75;
     private static final double PATH_DONE_T = 0.96;
     private boolean actionTriggered = false;
     @Override
@@ -143,7 +143,6 @@ public class HappyPath extends OpMode {
             case FLOWER_NUDGE_BACK_1:
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
                     robot.intake.stop();
-                    robot.intake.toggleFlower();
                     follower.follow(flowerToGoalPath);
                     actionTriggered = false;
                     stateTimer.reset();
@@ -153,6 +152,7 @@ public class HappyPath extends OpMode {
             case DRIVE_TO_GOAL_1:
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
+                    robot.intake.raiseFlower();
                 }
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
                     stateTimer.reset();
