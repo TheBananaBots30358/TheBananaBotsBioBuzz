@@ -6,6 +6,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
+import org.firstinspires.ftc.teamcode.limelight.LimelightSystem;
 
 /**
  * The whole robot in one place. TeleOp and Autonomous both use this class,
@@ -20,6 +21,10 @@ public class Robot {
             ConfigConstants.NAMES.POLLEN_LAUNCHER, ConfigConstants.NAMES.POLLEN_GATE);
     public final Launcher nectarLauncher = new Launcher("Nectar",
             ConfigConstants.NAMES.NECTAR_LAUNCHER, ConfigConstants.NAMES.NECTAR_GATE);
+
+    // Stays null until an OpMode calls initLimelight(), so TeleOp works
+    // even when the Limelight isn't plugged in or configured.
+    public LimelightSystem limelight;
 
     public void init(HardwareMap hwMap) {
         drivetrain.init(hwMap);
@@ -36,11 +41,20 @@ public class Robot {
         nectarLauncher.setFlywheelPID(110,0,0,12.18);
     }
 
+    /** Sets up and starts the Limelight. Only OpModes that use it call this. */
+    public void initLimelight(HardwareMap hwMap, LimelightSystem.Alliance alliance) {
+        limelight = new LimelightSystem(hwMap, alliance);
+        limelight.start();
+    }
+
     public void stopAll() {
         drivetrain.stop();
         intake.stop();
         pollenLauncher.stop();
         nectarLauncher.stop();
+        if (limelight != null) {
+            limelight.stop();
+        }
     }
 
     public void addTelemetry(Telemetry telemetry) {
