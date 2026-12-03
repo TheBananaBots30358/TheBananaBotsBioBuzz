@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.limelight.LimelightSystem;
 
+
 /**
  * The whole robot in one place. TeleOp and Autonomous both use this class,
  * so every OpMode sets up the hardware the same way.
@@ -47,6 +48,14 @@ public class Robot {
         limelight.start();
     }
 
+    /** Safely grabs the latest hive vision data (returns empty data if Limelight wasn't initialized). */
+    public LimelightSystem.HiveVisionData getHiveData() {
+        if (limelight != null) {
+            return limelight.getHiveData();
+        }
+        return new LimelightSystem.HiveVisionData();
+    }
+
     public void stopAll() {
         drivetrain.stop();
         intake.stop();
@@ -62,5 +71,9 @@ public class Robot {
         intake.addTelemetry(telemetry);
         pollenLauncher.addTelemetry(telemetry);
         nectarLauncher.addTelemetry(telemetry);
+
+        if (limelight != null) {
+            limelight.addTelemetry(telemetry, limelight.getHiveData());
+        }
     }
 }
