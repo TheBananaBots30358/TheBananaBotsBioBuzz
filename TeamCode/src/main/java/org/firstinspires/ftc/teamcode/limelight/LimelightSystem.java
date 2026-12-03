@@ -6,6 +6,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
 import java.util.List;
@@ -41,8 +42,7 @@ public class LimelightSystem {
         public double yInches = 0.0;    // Vertical (Up/Down)
         public double zInches = 0.0;    // Distance (Forward/Back)
         public double yawDegrees = 0.0; // Heading angle relative to the tag
-
-        public double rollDegrees = 0.0;
+        public double pitchDeg = 0.0;
     }
 
     // Constructor requiring an Alliance (RED, BLUE, or ALL)
@@ -93,9 +93,10 @@ public class LimelightSystem {
 
                 // Check roll to see if the tag is upside-down/tipped (>= 90 degrees)
                 double rollDeg = tag.getTargetPoseCameraSpace().getOrientation().getRoll();
-                data.isTipped = Math.abs(rollDeg) >= 90.0;
+                double pitchDeg = tag.getTargetPoseCameraSpace().getOrientation().getPitch(AngleUnit.DEGREES);
+                data.isTipped = Math.abs(pitchDeg) >= 90.0;
                 data.isUpright = !data.isTipped;
-                data.rollDegrees = rollDeg;
+                data.pitchDeg = pitchDeg;
 
                 // Grab X, Y, Z, and Yaw relative to the tag
                 Pose3D robotPose = tag.getRobotPoseTargetSpace();
@@ -130,6 +131,12 @@ public class LimelightSystem {
         return "UNKNOWN";
     }
 
+    private boolean hiveIsTipped(){
+        HiveVisionData data = new HiveVisionData();
+        data = getHiveData();
+        return data.isTipped;
+    }
+
     public void addTelemetry(Telemetry telemetry, HiveVisionData hive) {
         telemetry.addData("Target Alliance", targetAlliance);
         telemetry.addData("Active Pipeline", getPipelineName(PIPELINE_ALL_TAGS));
@@ -144,7 +151,7 @@ public class LimelightSystem {
             telemetry.addData("Vertical (Up/Down) Y (in)", String.format("%.1f", hive.yInches));
             telemetry.addData("Distance Z (in)", String.format("%.1f", hive.zInches));
             telemetry.addData("Yaw Angle (deg)", String.format("%.1f", hive.yawDegrees));
-            telemetry.addData("Roll Angle (deg)", String.format("%.1f", hive.rollDegrees));
+            telemetry.addData("Roll Angle (deg)", String.format("%.1f", hive.pitchDeg));
         } else {
             telemetry.addLine("No matching AprilTag detected");
         }

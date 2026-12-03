@@ -29,7 +29,7 @@ public class Robot {
         // the real closed position first. Otherwise, the gate goes to 0.0.
         pollenLauncher.setGatePositions(0.42,0.34);
         pollenLauncher.init(hwMap);
-        pollenLauncher.setFlywheelPID(140,0.03,0.09,12.16);
+        pollenLauncher.setFlywheelPID(135,0,0.2,12.7);
 
         nectarLauncher.setGatePositions(0, 0.2);
         nectarLauncher.init(hwMap);

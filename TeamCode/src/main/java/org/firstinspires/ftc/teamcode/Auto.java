@@ -85,7 +85,6 @@ public class Auto extends OpMode {
     public void stop() {
         follower.stop();
     }
-
     private Path pathToIntake(){
         return curve(start, control1, control2, intake);
     }
