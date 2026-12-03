@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.teamcode.ConfigConstants;
 
 import java.util.List;
 
@@ -48,7 +49,7 @@ public class LimelightSystem {
     // Constructor requiring an Alliance (RED, BLUE, or ALL)
     public LimelightSystem(HardwareMap hardwareMap, Alliance alliance) {
         this.targetAlliance = alliance;
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight = hardwareMap.get(Limelight3A.class, ConfigConstants.NAMES.LIMELIGHT);
         limelight.pipelineSwitch(PIPELINE_ALL_TAGS);
         limelight.setPollRateHz(200);
     }
