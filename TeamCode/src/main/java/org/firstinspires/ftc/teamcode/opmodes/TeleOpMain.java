@@ -64,8 +64,17 @@ public class TeleOpMain extends OpMode {
         }
         driveControls();
         intakeControls();
-        launcherControls(robot.pollenLauncher, gamepad2.a);
-        launcherControls(robot.nectarLauncher, gamepad2.b);
+        if (gamepad2.a) {
+            launcherControls(robot.pollenLauncher, gamepad2.a);
+        } if (gamepad2.b){
+            launcherControls(robot.nectarLauncher, gamepad2.b);
+        } else if (gamepad2.x) {
+            launcherControls(robot.pollenLauncher, gamepad2.x);
+            launcherControls(robot.nectarLauncher, gamepad2.x);
+        } else {
+            launcherControls(robot.pollenLauncher, gamepad2.ps);
+            launcherControls(robot.nectarLauncher, gamepad2.ps);
+        }
         // Continuously display driving mode
         displayDrivingMode();
     }
