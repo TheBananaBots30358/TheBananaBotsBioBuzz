@@ -20,6 +20,9 @@ public final class ConfigConstants {
         // Odometry
         public static final String ODOMETRY_COMPUTER = "pinpoint";
 
+        // Vision
+        public static final String LIMELIGHT = "limelight";
+
     }
 
     public static class VALUES {

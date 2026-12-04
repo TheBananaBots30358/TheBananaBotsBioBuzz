@@ -15,7 +15,7 @@ package org.firstinspires.ftc.teamcode.limelight;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous(name = "Auto-Limelightsystem-RED", group = "Auto")
+//@Autonomous(name = "Auto-Limelightsystem-RED", group = "Auto")
 public class RedBasketAuto extends LinearOpMode {
 
     @Override

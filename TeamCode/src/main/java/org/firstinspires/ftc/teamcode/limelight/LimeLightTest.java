@@ -10,7 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
 import java.util.List;
 
-@Autonomous(name = "LimeLight Test", group = "Test")
+//@Autonomous(name = "LimeLight Test", group = "Test")
 public class LimeLightTest extends LinearOpMode {
 
     public enum Alliance {
