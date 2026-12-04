@@ -1,6 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-import static java.lang.Thread.sleep;
-
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -32,18 +30,18 @@ public class HappyPath extends OpMode {
     }
     private PathState pathState = PathState.DONE;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(52, 9.3364, 270);
-    private final Pose flowerControlPose = poseFactory.of(20, 46.75, 180);
-    private final Pose flowerIntakePose = poseFactory.of(17.5, 46.75, 180);
-    private final Pose flowerPushPose = poseFactory.of(12.5, 43.75, 180);
-    private final Pose goalControl1 = poseFactory.of(19.9383, 90.0549, 0);
-    private final Pose goalControl2 = poseFactory.of(56.4254, 118.7839, 0);
+    private final Pose startPose = poseFactory.of(57, 9, 270);
+    private final Pose flowerControlPose = poseFactory.of(25, 46.75, 180);
+    private final Pose flowerIntakePose = poseFactory.of(22.5, 46.75, 180);
+    private final Pose flowerPushPose = poseFactory.of(17.5, 43.75, 180);
+    private final Pose goalControl1 = poseFactory.of(25, 90.0549, 0);
+    private final Pose goalControl2 = poseFactory.of(61, 118.7839, 0);
     private final Pose goalScorePose = poseFactory.of(61, 130, 90);
-    private final Pose flowerIntakePose2 = poseFactory.of(48.0691, 118.3273, 90);
-    private final Pose flowerNudgePose2 = poseFactory.of(45.0691, 123, 90);
-    private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
-    private final Pose parkPose = poseFactory.of(12, 116.872, 0);
-    private final Pose parkControlPose = poseFactory.of(49.2363, 111.4036, 0);
+    private final Pose flowerIntakePose2 = poseFactory.of(53, 118.3273, 90);
+    private final Pose flowerNudgePose2 = poseFactory.of(50, 123, 90);
+    private final Pose flowerControlPose2 = poseFactory.of(49, 98.1724, 0);
+    private final Pose parkPose = poseFactory.of(17, 116.872, 0);
+    private final Pose parkControlPose = poseFactory.of(54.2363, 111.4036, 0);
 
     private Path startToFlowerPath;
     private Path flowerNudgeFwdPath;
@@ -146,7 +144,7 @@ public class HappyPath extends OpMode {
             case FLOWER_NUDGE_BACK_1:
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
                     robot.intake.stop();
-                    robot.intake.raiseFlower();
+
                     follower.follow(flowerToGoalPath);
                     actionTriggered = false;
                     stateTimer.reset();
@@ -156,6 +154,7 @@ public class HappyPath extends OpMode {
             case DRIVE_TO_GOAL_1:
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
+                    robot.intake.raiseFlower();
                 }
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
                     stateTimer.reset();
