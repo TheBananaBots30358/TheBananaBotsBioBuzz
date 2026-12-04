@@ -13,8 +13,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
-public class AutoMoveAndPark extends LinearOpMode {
+@Autonomous(name = "Auto-MoveAndPark-Nearside", group = "Auto")
+public class AutoMoveAndParkNearside extends LinearOpMode {
 
     private Follower follower;
 
