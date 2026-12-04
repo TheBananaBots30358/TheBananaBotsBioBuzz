@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
  * Gamepad 1: left stick drives and strafes, right stick X turns.
  */
 @TeleOp(name = "Test: Drivetrain", group = "Test")
+@Disabled
 public class DrivetrainTest extends OpMode {
     private final Drivetrain drivetrain = new Drivetrain();
 

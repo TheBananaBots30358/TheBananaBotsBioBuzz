@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.limelight;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
+@Disabled
 //@Autonomous(name = "Auto-Limelightsystem-BLUE", group = "Auto")
 public class BlueBasketAuto extends LinearOpMode {
 
