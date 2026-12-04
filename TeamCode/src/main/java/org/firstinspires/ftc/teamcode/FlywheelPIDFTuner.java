@@ -38,11 +38,11 @@ public class FlywheelPIDFTuner extends OpMode {
     @Override
     public void init() {
 
-        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.POLLEN_LAUNCHER);
-        gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.POLLEN_GATE);
+        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.NECTAR_LAUNCHER);
+        gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.NECTAR_GATE);
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(140,0,0,12.16));
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(90,0,0,12.1));
         gate.scaleRange(0.18, 0.38);
 
         setPIDF();
