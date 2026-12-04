@@ -10,8 +10,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.limelight.LimelightSystem;
-@Autonomous
-public class AutoLimelightTestRED extends OpMode {
+@Autonomous(name = "Auto-TEST-Limelight-RED", group = "Auto")
+public class AutoTestLimelightRed extends OpMode {
     public enum PathState {
         PRELOAD_SPIN_UP,
         PRELOAD_SHOOT,
