@@ -42,9 +42,10 @@ public class AutoNoLimelight2Tips extends OpMode {
     private final Pose flowerControlPose = poseFactory.of(20, 46.75, 180);
     private final Pose flowerIntakePose = poseFactory.of(14, 46.75, 180);
     private final Pose flowerPushPose = poseFactory.of(12, 43.75, 180);
+    private final Pose flowerBackPose = poseFactory.of(17, 43.75, 180);
     private final Pose goalControl1 = poseFactory.of(19.9383, 90.0549, 0);
     private final Pose goalControl2 = poseFactory.of(56.4254, 118.7839, 0);
-    private final Pose goalScorePose = poseFactory.of(61, 126, 90);
+    private final Pose goalScorePose = poseFactory.of(59, 126, 90);
     private final Pose flowerIntakePose2 = poseFactory.of(48.0691, 118.3273, 90);
     private final Pose flowerNudgePose2 = poseFactory.of(45.0691, 123, 90);
     private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
@@ -73,7 +74,7 @@ public class AutoNoLimelight2Tips extends OpMode {
     private static final int POLLEN_TARGET_VELO =
             (int) ConfigConstants.VALUES.POLLEN_VELOCITY;
 
-    private static final double SHOOT_DURATION_SEC = 3.5;
+    private static final double SHOOT_DURATION_SEC = 2.75;
     private static final double PATH_DONE_T = 0.96;
 
     private boolean actionTriggered = false;
@@ -92,7 +93,7 @@ public class AutoNoLimelight2Tips extends OpMode {
         flowerNudgeFwdPath = Paths.line(flowerIntakePose, flowerPushPose)
                 .linear(flowerIntakePose, flowerPushPose);
 
-        flowerNudgeBackPath = Paths.line(flowerPushPose, flowerIntakePose)
+        flowerNudgeBackPath = Paths.line(flowerPushPose, flowerBackPose)
                 .linear(flowerPushPose, flowerIntakePose);
 
         flowerToGoalPath = Paths.curve(
@@ -235,9 +236,12 @@ public class AutoNoLimelight2Tips extends OpMode {
 
             case DRIVE_TO_GOAL_1:
 
+                if (follower.completion() >= 0.25) {
+                    robot.intake.raiseFlower();
+                }
+
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
-                    robot.intake.raiseFlower();
                 }
 
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
