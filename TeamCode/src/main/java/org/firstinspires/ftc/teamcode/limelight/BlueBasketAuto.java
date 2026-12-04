@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.limelight;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous(name = "Auto-Limelightsystem-BLUE", group = "Auto")
+//@Autonomous(name = "Auto-Limelightsystem-BLUE", group = "Auto")
 public class BlueBasketAuto extends LinearOpMode {
 
     @Override

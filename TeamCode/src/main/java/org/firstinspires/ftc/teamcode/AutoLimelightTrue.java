@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
+@Autonomous(name = "Auto-Meet2-limelighttrue", group = "Auto")
 public class AutoLimelightTrue extends OpMode {
     public enum PathState {
         PRELOAD_SPIN_UP,
