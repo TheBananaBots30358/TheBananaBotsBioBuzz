@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -16,6 +17,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
  *    B = shoot nectar
  */
 @TeleOp(name = "Test: Launcher", group = "Test")
+@Disabled
+
 public class LauncherTest extends OpMode {
     private final Launcher pollen = new Launcher("Pollen",
             ConfigConstants.NAMES.POLLEN_LAUNCHER, ConfigConstants.NAMES.POLLEN_GATE);

@@ -37,9 +37,9 @@ public class Robot {
         pollenLauncher.init(hwMap);
         pollenLauncher.setFlywheelPID(135,0,0.2,12.7);
 
-        nectarLauncher.setGatePositions(0, 0.2);
+        nectarLauncher.setGatePositions(0.18, 0.38);
         nectarLauncher.init(hwMap);
-        nectarLauncher.setFlywheelPID(110,0,0,12.18);
+        nectarLauncher.setFlywheelPID(110,0,0,12.1);
     }
 
     /** Sets up and starts the Limelight. Only OpModes that use it call this. */

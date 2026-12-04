@@ -11,8 +11,8 @@ public class GatesTuner extends LinearOpMode {
     @Override
     public void runOpMode(){
         gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.NECTAR_GATE);
-        double openPos = 0;
-        double closePos = 1;
+        double openPos = 0.18;
+        double closePos = 0.38;
         ElapsedTime debounce = new ElapsedTime();
         waitForStart();
         while (opModeIsActive()){

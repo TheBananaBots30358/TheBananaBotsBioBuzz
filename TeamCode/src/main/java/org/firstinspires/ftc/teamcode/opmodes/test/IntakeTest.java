@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -11,6 +12,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
  * Gamepad 1: A = intake in, B = intake out, Y = flower up / down (press to switch).
  */
 @TeleOp(name = "Test: Intake", group = "Test")
+@Disabled
+
 public class IntakeTest extends OpMode {
     private final Intake intake = new Intake();
 

@@ -19,7 +19,7 @@ public class FlywheelPIDFTuner extends OpMode {
     double D = 0;
     double F = 12.1;
 
-    double targetVelocity = ConfigConstants.VALUES.POLLEN_VELOCITY;
+    double targetVelocity = ConfigConstants.VALUES.NECTAR_VELOCITY;
 
     int selectedPIDF = 0;
     double step = 0.1;
@@ -38,12 +38,12 @@ public class FlywheelPIDFTuner extends OpMode {
     @Override
     public void init() {
 
-        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.POLLEN_LAUNCHER);
-        gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.POLLEN_GATE);
+        launcher = hardwareMap.get(DcMotorEx.class, ConfigConstants.NAMES.NECTAR_LAUNCHER);
+        gate = hardwareMap.get(Servo.class, ConfigConstants.NAMES.NECTAR_GATE);
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(140,0.03,0.09,12.16));
-        gate.scaleRange(0.34, 0.42);
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(90,0,0,12.1));
+        gate.scaleRange(0.18, 0.38);
 
         setPIDF();
     }
@@ -108,9 +108,9 @@ public class FlywheelPIDFTuner extends OpMode {
             timer.reset();
         }
         if (Math.abs(targetVelocity - launcher.getVelocity()) <= 20) {
-            gate.setPosition(1);
-        } else if (gamepad1.left_trigger_pressed){
             gate.setPosition(0);
+        } else if (gamepad1.left_trigger_pressed){
+            gate.setPosition(1);
         }
 
         lastUp = gamepad1.dpad_up;
