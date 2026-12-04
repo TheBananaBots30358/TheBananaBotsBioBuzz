@@ -225,9 +225,6 @@ public class AutoLimelightTrue extends OpMode {
 
 
                     follower.follow(flowerToGoalPath);
-                    if (follower.completion() >= 0.15){
-                        robot.intake.raiseFlower();
-                    }
                     actionTriggered = false;
                     stateTimer.reset();
 
@@ -240,6 +237,7 @@ public class AutoLimelightTrue extends OpMode {
 
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
+                    robot.intake.raiseFlower();
                 }
 
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
@@ -445,9 +443,6 @@ public class AutoLimelightTrue extends OpMode {
                 break;
 
             case DONE:
-
-                robot.stopAll();
-
                 break;
         }
 
