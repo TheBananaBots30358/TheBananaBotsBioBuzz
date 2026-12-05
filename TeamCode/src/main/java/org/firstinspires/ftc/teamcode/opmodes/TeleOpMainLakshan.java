@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.ConfigConstants;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 
@@ -46,27 +47,21 @@ public class TeleOpMainLakshan extends OpMode {
         // Update odometry
         pinpoint.update();
         // Launcher velocity
-        //robot.nectarLauncher.setVelocity(ConfigConstants.VALUES.NECTAR_VELOCITY);
-        //robot.pollenLauncher.setVelocity(ConfigConstants.VALUES.POLLEN_VELOCITY);
-        // Toggle driving mode with right bumper
-        if (gamepad1.right_bumper && !rightBumperWasDown) {
-            fieldCentricEnabled = !fieldCentricEnabled;
-        }
-        if (gamepad1.left_bumper && debounce.milliseconds() < 200) {
-            debounce.reset();
-            reverseToggle = !reverseToggle;
-        }
-        rightBumperWasDown = gamepad1.right_bumper;
-        // Reset heading
-        if (gamepad1.options) {
-            pinpoint.resetPosAndIMU();
-        }
+        robot.nectarLauncher.setVelocity(ConfigConstants.VALUES.NECTAR_VELOCITY);
+        robot.pollenLauncher.setVelocity(ConfigConstants.VALUES.POLLEN_VELOCITY);
         driveControls();
         intakeControls();
-        launcherControls(robot.pollenLauncher, gamepad2.a);
-        launcherControls(robot.nectarLauncher, gamepad2.b);
-        // Continuously display driving mode
-        displayDrivingMode();
+        if (gamepad2.a) {
+            launcherControls(robot.pollenLauncher, gamepad2.a);
+        } else if (gamepad2.b){
+            launcherControls(robot.nectarLauncher, gamepad2.b);
+        } else if (gamepad2.x) {
+            launcherControls(robot.pollenLauncher, gamepad2.x);
+            launcherControls(robot.nectarLauncher, gamepad2.x);
+        } else {
+            launcherControls(robot.pollenLauncher, gamepad2.ps);
+            launcherControls(robot.nectarLauncher, gamepad2.ps);
+        }
     }
 
     @Override
@@ -88,14 +83,6 @@ public class TeleOpMainLakshan extends OpMode {
         double rotate =
                 0.6666666666666666 * Math.pow(rawRotate, 3)
                         + 0.33333333333333 * rawRotate;
-        // Field-centric transformation
-        if (fieldCentricEnabled) {
-            double heading = pinpoint.getHeading(AngleUnit.RADIANS);
-            double rotX = (right * Math.cos(-heading)) - (forward * Math.sin(-heading));
-            double rotY = (right * Math.sin(-heading)) + (forward * Math.cos(-heading));
-            forward = rotY;
-            right = rotX;
-        }
         // Slow mode
         if (gamepad1.left_bumper) {
             forward *= SLOW_MODE_SCALE;
@@ -103,26 +90,6 @@ public class TeleOpMainLakshan extends OpMode {
             rotate *= SLOW_MODE_SCALE;
         }
         robot.drivetrain.drive(forward, right, rotate);
-    }
-
-    // Persistent driving mode display
-    private void displayDrivingMode() {
-        telemetry.clearAll();
-        if (fieldCentricEnabled) {
-            telemetry.addLine("🟩🟩🟩🟩🟩🟩🟩🟩🟩");
-            telemetry.addLine("");
-            telemetry.addLine("       FIELD CENTRIC");
-            telemetry.addLine("");
-            telemetry.addLine("🟩🟩🟩🟩🟩🟩🟩🟩🟩");
-        } else {
-            telemetry.addLine("🟥🟥🟥🟥🟥🟥🟥🟥🟥");
-            telemetry.addLine("");
-            telemetry.addLine("       ROBOT CENTRIC");
-            telemetry.addLine("");
-            telemetry.addLine("🟥🟥🟥🟥🟥🟥🟥🟥🟥");
-        }
-        robot.addTelemetry(telemetry);
-        telemetry.update();
     }
 
     private void intakeControls() {
