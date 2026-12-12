@@ -5,14 +5,11 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.limelight.LimelightSystem;
-@Disabled
-
-//@Autonomous
+@Autonomous
 public class AutoLimelightBLUE extends OpMode {
     public enum PathState {
         PRELOAD_SPIN_UP,
@@ -307,8 +304,7 @@ public class AutoLimelightBLUE extends OpMode {
         telemetry.addData("state", pathState);
         telemetry.addData("state time", "%.2f", stateTimer.seconds());
         telemetry.addData("pose", follower.pose());
-        robot.limelight.addTelemetry(telemetry, hive);
-        robot.addTelemetry(telemetry);
+        robot.addTelemetry(telemetry);   // includes the Limelight reading
     }
     @Override
     public void stop() {
