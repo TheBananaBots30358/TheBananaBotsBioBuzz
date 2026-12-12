@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Auto-NoLimelight-2Tips", group = "Auto")
+@Autonomous
 public class AutoNoLimelight2Tips extends OpMode {
     public enum PathState {
         PRELOAD_SPIN_UP,
@@ -374,7 +374,7 @@ public class AutoNoLimelight2Tips extends OpMode {
 
                 if (!follower.following() || follower.completion() >= PATH_DONE_T) {
 
-                    robot.intake.stop();
+
                     robot.intake.toggleFlower();
 
                     follower.follow(flowerToGoalPath2);
@@ -392,7 +392,7 @@ public class AutoNoLimelight2Tips extends OpMode {
                 if (follower.completion() >= 0.25) {
                     robot.intake.raiseFlower();
                 }
-
+                robot.intake.stop();
                 if (follower.completion() >= 0.40) {
                     spinUpLaunchers();
                 }
