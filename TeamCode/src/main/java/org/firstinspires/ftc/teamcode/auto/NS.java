@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -8,10 +8,13 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.ConfigConstants;
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class AutoNoLimelight2Tips extends OpMode {
+public class NS extends OpMode {
     public enum PathState {
         PRELOAD_SPIN_UP,
         PRELOAD_SHOOT,
@@ -49,7 +52,7 @@ public class AutoNoLimelight2Tips extends OpMode {
     private final Pose flowerIntakePose2 = poseFactory.of(48.0691, 118.3273, 90);
     private final Pose flowerNudgePose2 = poseFactory.of(45.0691, 123, 90);
     private final Pose flowerControlPose2 = poseFactory.of(43.9561, 98.1724, 0);
-    private final Pose parkPose = poseFactory.of(12, 116.872, 0);
+    private final Pose parkPose = poseFactory.of(12, 100, 0);
     private final Pose parkControlPose = poseFactory.of(49.2363, 111.4036, 0);
     private final Pose goal1controlback = poseFactory.of(88.62, 103.31, 0);
     private final Pose parkenderror = poseFactory.of(12.16, 110.17, 0);
