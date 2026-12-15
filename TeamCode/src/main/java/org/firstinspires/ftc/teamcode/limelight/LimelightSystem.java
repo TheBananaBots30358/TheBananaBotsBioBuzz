@@ -126,7 +126,7 @@ public class LimelightSystem {
         if (id >= RED_TAG_MIN && id <= RED_TAG_MAX) {
             return "RED";
         } else if (id >= BLUE_TAG_MIN && id <= BLUE_TAG_MAX) {
-            return "BLUE";
+            return "org/firstinspires/ftc/teamcode/auto/blue";
         }
         return "UNKNOWN";
     }

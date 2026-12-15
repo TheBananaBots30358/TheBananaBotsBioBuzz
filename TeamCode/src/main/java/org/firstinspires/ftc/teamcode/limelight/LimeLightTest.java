@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.limelight;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
@@ -133,7 +132,7 @@ public class LimeLightTest extends LinearOpMode {
         if (id >= RED_TAG_MIN && id <= RED_TAG_MAX) {
             return "RED";
         } else if (id >= BLUE_TAG_MIN && id <= BLUE_TAG_MAX) {
-            return "BLUE";
+            return "org/firstinspires/ftc/teamcode/auto/blue";
         }
         return "UNKNOWN";
     }

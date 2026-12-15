@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.auto;
+package org.firstinspires.ftc.teamcode.auto.park;
 
 import com.pedropathing.api.Paths;
 
@@ -12,15 +12,15 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Auto-MoveAndPark-Nearside", group = "Auto")
-public class AutoMoveAndParkNearside extends LinearOpMode {
+@Autonomous
+public class ParkFS extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(9.1177, 82.5109, 270);
-    private final Pose park = poseFactory.of(9.0639, 92.5514, 270);
+    private final Pose park = poseFactory.of(12, 120, 270);
 
     @Override
     public void runOpMode() {
